@@ -1,0 +1,33 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node E:/claude/status-line.js"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(\"E:/claude/check-context.bat\")",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebSearch",
+      "Read(//e/claude/$USERPROFILE/**)",
+      "Read(//e/claude/$HOME/**)",
+      "Read(//e/claude/$USERPROFILE/.claude/**)",
+      "Read(//e/claude/$HOME/.claude/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node E:/claude/update-token-usage.js",
+            "timeout": 5,
+            "shell": "bash"
+          }
+        ]
+      }
+    ]
+  }
+}
